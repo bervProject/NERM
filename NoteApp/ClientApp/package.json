@@ -14,7 +14,7 @@
     "react-router-dom": "^7.18.7",
     "react-scripts": "^5.0.1",
     "reactstrap": "^9.2.1",
-    "rimraf": "^5.0.5",
+    "rimraf": "^6.1.6",
     "web-vitals": "^3.5.0",
     "workbox-background-sync": "^7.0.0",
     "workbox-broadcast-update": "^7.0.0",
