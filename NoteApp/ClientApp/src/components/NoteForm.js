@@ -1,138 +1,169 @@
-import React, { Component } from 'react';
-import { Navigate } from "react-router-dom";
-import withRouter from "../hooks/withRouter";
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { TagInput } from './TagInput';
+import { useToast } from './Toasts';
+import { getNote, listTags, saveNote } from '../lib/noteApi';
 
-class NoteFormComponent extends Component {
-    static displayName = NoteFormComponent.name;
+function NoteForm() {
+    const { id } = useParams();
+    const navigate = useNavigate();
+    const toast = useToast();
 
-    constructor(props) {
-        super(props);
-        this.state = { id: props?.router?.params?.id, title: '', description: '', tags: [], redirect: false, loading: true };
-        this.handleTitleChange = this.handleTitleChange.bind(this);
-        this.handleDescriptionChange = this.handleDescriptionChange.bind(this);
-        this.handleTagsChange = this.handleTagsChange.bind(this);
-        this.handleSubmit = this.handleSubmit.bind(this);
-    }
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [tags, setTags] = useState([]);
+    const [suggestions, setSuggestions] = useState([]);
+    const [errors, setErrors] = useState({});
+    const [loading, setLoading] = useState(Boolean(id));
+    const [loadError, setLoadError] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const submittingRef = useRef(false);
 
-    componentDidMount() {
-        if (this.state.id && this.state.loading) {
-            fetch(`note/${this.state.id}`)
-                .then(response => response.json())
-                .then(data => {
-                    this.setState({
-                        title: data.title,
-                        description: data.description,
-                        tags: data.tags ?? [],
-                        loading: false
-                    });
-                }).catch(err => {
-                    this.setState({ loading: false });
-                });
+    useEffect(() => {
+        const controller = new AbortController();
+        listTags(controller.signal)
+            .then((result) => setSuggestions(Array.isArray(result) ? result : []))
+            .catch(() => { /* suggestions are optional */ });
+        return () => controller.abort();
+    }, []);
+
+    useEffect(() => {
+        if (!id) {
+            setLoading(false);
+            setLoadError(false);
+            return undefined;
         }
-        else {
-            this.setState({
-                loading: false
+        const controller = new AbortController();
+        setLoading(true);
+        setLoadError(false);
+        getNote(id, controller.signal)
+            .then((data) => {
+                setTitle(data.title ?? '');
+                setDescription(data.description ?? '');
+                setTags(data.tags ?? []);
+                setLoading(false);
+            })
+            .catch((err) => {
+                if (err?.name === 'AbortError') return;
+                setLoadError(true);
+                setLoading(false);
             });
-        }
-    }
+        return () => controller.abort();
+    }, [id]);
 
-    handleTitleChange(event) {
-        this.setState({
-            title: event.target.value
-        });
-    }
+    const validate = () => {
+        const next = {};
+        if (!title.trim()) next.title = 'Title is required.';
+        if (!description.trim()) next.description = 'Description is required.';
+        return next;
+    };
 
-    handleDescriptionChange(event) {
-        this.setState({
-            description: event.target.value
-        });
-    }
-
-    handleTagsChange(event) {
-        let value = event.target.value;
-        let exist = this.state.tags.find(x => x === value);
-        let arrayData = this.state.tags;
-        if (!exist)
-        {
-            this.state.tags.push(value);
-        } else {
-            arrayData = this.state.tags.filter(x => x !== value);
-        }
-        this.setState({
-            tags: arrayData,
-        });
-    }
-
-    handleSubmit(event) {
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        if (this.state.title && this.state.description) {
-            const request = {
-                method: this.state.id ? 'PUT' : 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ title: this.state.title, description: this.state.description, tags: this.state.tags })
-            }
-            const path = this.state.id ? `note/${this.state.id}` : 'note'
-            fetch(path, request)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.id) {
-                        this.setState({
-                            redirect: true
-                        });
-                    }
-                });
+        if (submittingRef.current) return;
+        const next = validate();
+        setErrors(next);
+        if (Object.keys(next).length > 0) return;
+
+        submittingRef.current = true;
+        setSubmitting(true);
+        try {
+            await saveNote({ id, title, description, tags });
+            toast.success(id ? 'Note updated.' : 'Note created.');
+            navigate('/note-list', { replace: true });
+        } catch (err) {
+            toast.error('Could not save the note. Please try again.');
+            submittingRef.current = false;
+            setSubmitting(false);
         }
-    }
+    };
 
-    render() {
+    const heading = <h1>{id ? `Update Note ${id}` : 'Create Note'}</h1>;
 
-        if (this.state.redirect) {
-            return (<Navigate to="/note-list" replace={true} />);
-        }
-
+    if (loading) {
         return (
             <div>
-                <h1>{ this.state.id ? `Update Note ${this.state.id}` : "Create Note"}</h1>
-                <div className="card">
-                    <div className="card-body">
-                        <form onSubmit={this.handleSubmit}>
-                            <div className="container">
-                                <div className="row mt-2">
-                                    <div className="col form-group">
-                                        <label for="exampleInputTitle1">Title</label>
-                                        <input type="text" className="form-control" id="exampleInputTitle1" aria-describedby="titleHelp" placeholder="Enter title" required value={this.state.title} onChange={this.handleTitleChange} />
-                                    </div>
-                                </div>
-                                <div className="row mt-2">
-                                    <div className="col form-group">
-                                        <label for="exampleInputDescription1">Description</label>
-                                        <textarea className="form-control" id="exampleInputDescription1" placeholder="Description" required value={this.state.description} onChange={this.handleDescriptionChange} />
-                                    </div>
-                                </div>
-                                <div className="row mt-2">
-                                    <div className="col form-group">
-                                        <label for="exampleInputDescription1">Tags</label>
-                                        <select multiple className="form-control" id="exampleInputTags" placeholder="Tags" required value={this.state.tags} onChange={this.handleTagsChange} >
-                                            <option>Life</option>
-                                            <option>General</option>
-                                            <option>Career</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div className="row mt-2">
-                                    <div className="col">
-                                        <button type="submit" className="btn btn-primary">Submit</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+                {heading}
+                <div role="status" className="d-flex align-items-center gap-2">
+                    <span className="spinner-border spinner-border-sm" aria-hidden="true" />
+                    <span>Loading note...</span>
                 </div>
             </div>
         );
     }
-}
 
-const NoteForm = withRouter(NoteFormComponent);
+    if (loadError) {
+        return (
+            <div>
+                {heading}
+                <div className="alert alert-danger" role="alert">
+                    Could not load this note. <Link to="/note-list">Back to notes</Link>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div>
+            {heading}
+            <div className="card">
+                <div className="card-body">
+                    <form onSubmit={handleSubmit} noValidate>
+                        <div className="form-group mt-2">
+                            <label htmlFor="note-title" className="form-label">Title</label>
+                            <input
+                                type="text"
+                                id="note-title"
+                                className={`form-control${errors.title ? ' is-invalid' : ''}`}
+                                placeholder="Enter title"
+                                aria-required="true"
+                                aria-invalid={errors.title ? 'true' : undefined}
+                                aria-describedby={errors.title ? 'note-title-error' : undefined}
+                                value={title}
+                                disabled={submitting}
+                                onChange={(e) => setTitle(e.target.value)}
+                            />
+                            {errors.title && (
+                                <div id="note-title-error" className="invalid-feedback">{errors.title}</div>
+                            )}
+                        </div>
+                        <div className="form-group mt-2">
+                            <label htmlFor="note-description" className="form-label">Description</label>
+                            <textarea
+                                id="note-description"
+                                className={`form-control${errors.description ? ' is-invalid' : ''}`}
+                                placeholder="Description"
+                                aria-required="true"
+                                aria-invalid={errors.description ? 'true' : undefined}
+                                aria-describedby={errors.description ? 'note-description-error' : undefined}
+                                value={description}
+                                disabled={submitting}
+                                onChange={(e) => setDescription(e.target.value)}
+                            />
+                            {errors.description && (
+                                <div id="note-description-error" className="invalid-feedback">{errors.description}</div>
+                            )}
+                        </div>
+                        <div className="form-group mt-2">
+                            <label htmlFor="note-tags" className="form-label">Tags</label>
+                            <TagInput
+                                id="note-tags"
+                                value={tags}
+                                onChange={setTags}
+                                suggestions={suggestions}
+                                disabled={submitting}
+                            />
+                        </div>
+                        <div className="mt-3">
+                            <button type="submit" className="btn btn-primary" disabled={submitting}>
+                                {submitting ? 'Saving...' : 'Submit'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export { NoteForm };
