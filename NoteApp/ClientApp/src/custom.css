@@ -12,3 +12,19 @@ code {
   background-color: #1b6ec2;
   border-color: #1861ac;
 }
+
+/* Prevent horizontal overflow at narrow widths (360px) */
+.note-card .card-title,
+.note-card .card-text,
+.note-card .badge,
+.tag-input .badge {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+}
+
+.pagination {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+

@@ -1,0 +1,701 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for inverted date range rejection": {
+      "status": "passed",
+      "lastRunTimestamp": 1797904932746
+    },
+    "2.4 Write property test for paging bounds validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1797904934557
+    },
+    "2.3 Write property test for unrecognized enum values": {
+      "status": "passed",
+      "lastRunTimestamp": 1797904943629
+    },
+    "5.8 Write property test for duplicate-free tag adding": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905003839
+    },
+    "5.2 Write property test for the URL round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905004245
+    },
+    "5.3 Write property test for invalid URL parameter fallback": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905008585
+    },
+    "5.6 Write property test for highlight segmentation": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905016725
+    },
+    "3.3 Write property test for combined filter equivalence against an in-memory reference model on MongoDB": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905298083
+    },
+    "3.5 Write property test for page partitioning and stable total": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905931385
+    },
+    "3.4 Write property test for sort ordering": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905943173
+    },
+    "3.6 Write property test for the distinct tags endpoint": {
+      "status": "passed",
+      "lastRunTimestamp": 1797905985082
+    }
+  },
+  "executionHistory": {
+    "1.1 Create the `NoteApp.Tests` xUnit project with FsCheck and Testcontainers.MongoDb, reference `NoteApp`, and add it to `NERM.sln`": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904576130
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904589585
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904760703
+      }
+    ],
+    "1.2 Add `fast-check`, `@testing-library/react`, `@testing-library/jest-dom`, and `@testing-library/user-event` as dev dependencies in `ClientApp/package.json`": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577175
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904591332
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904761687
+      }
+    ],
+    "2.1 Add `NoteQuery` (with `Validate`) in `Models/Request/NoteQuery.cs` and `PagedResult<T>` in `Models/Response/PagedResult.cs`": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577305
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904592936
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904762434
+      }
+    ],
+    "2.2 Write property test for inverted date range rejection": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577503
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904896749
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904958338
+      }
+    ],
+    "2.3 Write property test for unrecognized enum values": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577610
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904897768
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904958902
+      }
+    ],
+    "2.4 Write property test for paging bounds validation": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577692
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904899039
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904959222
+      }
+    ],
+    "3.1 Add `NoteFilterBuilder` in `Services/NoteFilterBuilder.cs` with `BuildFilter` (escaped case-insensitive keyword regex, tag any/all, inclusive date range, `And` combination) and `BuildSort` (with `_id` tiebreaker)": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577803
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904823088
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904880488
+      }
+    ],
+    "3.2 Update `NoteController`: `GET /note` validates `NoteQuery` (HTTP 400 on errors), counts, sorts, skips, limits, and returns `PagedResult<Note>`; add `GET /note/tags` returning sorted distinct tags": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577908
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905032250
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905149627
+      }
+    ],
+    "3.3 Write property test for combined filter equivalence against an in-memory reference model on MongoDB": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904577986
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905156769
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905873785
+      }
+    ],
+    "3.4 Write property test for sort ordering": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578052
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905882810
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906003710
+      }
+    ],
+    "3.5 Write property test for page partitioning and stable total": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578134
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905884434
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906004808
+      }
+    ],
+    "3.6 Write property test for the distinct tags endpoint": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578229
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905886280
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906005666
+      }
+    ],
+    "4. Checkpoint: backend complete": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578366
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906010511
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906120874
+      }
+    ],
+    "5.1 Create `lib/filterState.js` with `defaultFilters`, `parseFilters`, `serializeFilters`, and `countActive`": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578469
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904594543
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904763043
+      }
+    ],
+    "5.2 Write property test for the URL round trip": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578548
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904966843
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905024411
+      }
+    ],
+    "5.3 Write property test for invalid URL parameter fallback": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578628
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904967960
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905024973
+      }
+    ],
+    "5.4 Write property test for active filter count": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578708
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904969567
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905025762
+      }
+    ],
+    "5.5 Create `lib/highlight.js` with `splitHighlight(text, keyword)` that escapes the keyword and matches case-insensitively": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578793
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904595607
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904763917
+      }
+    ],
+    "5.6 Write property test for highlight segmentation": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578864
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904970897
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905026333
+      }
+    ],
+    "5.7 Create `lib/tags.js` with `addTag` that trims, drops empty values, and ignores duplicates": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904578989
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904772081
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904816437
+      }
+    ],
+    "5.8 Write property test for duplicate-free tag adding": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579082
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904972108
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905026886
+      }
+    ],
+    "5.9 Create `lib/noteApi.js` (`listNotes` with `AbortSignal`, `getNote`, `saveNote`, `deleteNote`, `listTags`) that throws on non-2xx responses": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579157
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904824643
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904881292
+      }
+    ],
+    "6.1 Create `components/Toasts.js` with `ToastProvider` and `useToast()`; wrap the app in `ToastProvider` in `App.js`; container uses `aria-live=\"polite\"`": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579228
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904825983
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904882089
+      }
+    ],
+    "6.2 Create `components/TagInput.js` with Enter-to-add, remove buttons, duplicate handling via `addTag`, and datalist suggestions": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579302
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904827363
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904882903
+      }
+    ],
+    "6.3 Create `components/DeleteModal.js` using reactstrap `Modal`, showing the note title with confirm and cancel": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579382
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904828428
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904883547
+      }
+    ],
+    "6.4 Write component tests for toasts live region, tag add/remove/suggest, and delete modal confirm/cancel": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579460
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905033840
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905149276
+      }
+    ],
+    "7.1 Create `components/FilterPanel.js` with keyword (300 ms debounce), tags, tag mode, date field and range, sort, page size, clear control, and active-filter badge": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579527
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904893911
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904956878
+      }
+    ],
+    "7.2 Create `components/NoteCard.js` with excerpt, highlighted keyword, clickable tag badges, dates, edit link, and delete button": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579604
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904894835
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904957429
+      }
+    ],
+    "7.3 Create `components/NoteList.js` and point the `/note-list` route at it: read filters from the URL, fetch with `AbortController`, render loading, empty, and error states, total count, pagination, and delete flow with toast": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579711
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905159452
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905874048
+      }
+    ],
+    "7.4 Write component tests for debounce, page reset, clear, stale response discarding, pagination states, empty/error/loading states, tag-click filtering, and delete flow": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579779
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905888160
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906006183
+      }
+    ],
+    "8.1 Update `components/NoteForm.js`: use `TagInput`, associate labels with inputs, show inline validation, lock submit while in progress, show loading and error states when editing, and navigate with a success toast": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579862
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905035681
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905150507
+      }
+    ],
+    "8.2 Write component tests for inline validation, submit lock, load state, and load failure": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904579939
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905160619
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905874761
+      }
+    ],
+    "9.1 Delete `components/FetchData.js`, update `NavMenu.js` and `Home.js` text if they reference the old view, and check layout at 360 px width": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904580029
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906012095
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906176393
+      }
+    ],
+    "9.2 Update `README.md` with the new `GET /note` parameters, response shape, and `GET /note/tags`": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904580128
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906013182
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906120090
+      }
+    ],
+    "10. Final checkpoint": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904580219
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906181178
+      },
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906251249
+      }
+    ],
+    "1. Set up test infrastructure": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904761784
+      }
+    ],
+    "2. Implement the API query model and validation": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797904959342
+      }
+    ],
+    "5. Implement frontend helper modules and API client": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905026953
+      }
+    ],
+    "6. Build shared UI components": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905149412
+      }
+    ],
+    "8. Rebuild the note form": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797905874837
+      }
+    ],
+    "3. Implement filtering, sorting, paging, and tags in the API": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906005768
+      }
+    ],
+    "7. Build the redesigned note list": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906006307
+      }
+    ],
+    "9. Finish integration": [
+      {
+        "executionId": "11444012-1dbe-4db3-be1d-94b6b0ca7c60",
+        "chatSessionId": "sess_45ccb445-eb75-4faa-a610-d91f54aa814f",
+        "timestamp": 1797906176516
+      }
+    ]
+  }
+}

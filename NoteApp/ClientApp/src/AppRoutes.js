@@ -1,4 +1,4 @@
-import { FetchData } from "./components/FetchData";
+import { NoteList } from "./components/NoteList";
 import { NoteForm } from "./components/NoteForm";
 import { Home } from "./components/Home";
 
@@ -9,7 +9,7 @@ const AppRoutes = [
     },
     {
         path: '/note-list',
-        element: <FetchData />
+        element: <NoteList />
     },
     {
         path: '/note-form/:id',

@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using MongoDB.Driver;
 using NoteApp.Models;
 using NoteApp.Models.Request;
+using NoteApp.Models.Response;
+using NoteApp.Services;
 
 namespace NoteApp.Controllers
 {
@@ -11,38 +14,63 @@ namespace NoteApp.Controllers
     {
 
         private readonly ILogger<NoteController> _logger;
-        private readonly IMongoDatabase _database;
         private readonly IMongoCollection<Note> _notesCollection;
 
+        [ActivatorUtilitiesConstructor]
         public NoteController(MongoClient mongoClient, ILogger<NoteController> logger)
+            : this(mongoClient.GetDatabase("noteapp").GetCollection<Note>("notes"), logger)
+        {
+        }
+
+        // Allows tests to supply any collection (e.g. one backed by a Testcontainers Mongo).
+        public NoteController(IMongoCollection<Note> notesCollection, ILogger<NoteController> logger)
         {
             _logger = logger;
-            _database = mongoClient.GetDatabase("noteapp");
-            _notesCollection = _database.GetCollection<Note>("notes");
+            _notesCollection = notesCollection;
         }
 
         [HttpGet]
-        public async Task<IEnumerable<Note>> GetAsync([FromQuery] string keyword = "")
+        public async Task<ActionResult<PagedResult<Note>>> GetAsync([FromQuery] NoteQuery query)
         {
-            var filterBuilder = new FilterDefinitionBuilder<Note>();
-            var withKeyword = !string.IsNullOrWhiteSpace(keyword);
-            FilterDefinition<Note> def;
-            if (withKeyword)
+            var errors = query.Validate();
+            if (errors.Count > 0)
             {
-                def = filterBuilder.Where(x => x.Title.Contains(keyword) || x.Description.Contains(keyword));
-            }
-            else
-            {
-                def = filterBuilder.Empty;
-            }
-            var response = await _notesCollection.FindAsync(def);
-            var responseData = new List<Note>();
-            while (response != null && (await response.MoveNextAsync()))
-            {
-                responseData.AddRange(response.Current);
+                return ValidationProblem(ToModelState(errors));
             }
 
-            return responseData;
+            var filter = NoteFilterBuilder.BuildFilter(query);
+            var sort = NoteFilterBuilder.BuildSort(query);
+
+            var total = await _notesCollection.CountDocumentsAsync(filter);
+            var items = await _notesCollection.Find(filter)
+                .Sort(sort)
+                .Skip((query.Page - 1) * query.PageSize)
+                .Limit(query.PageSize)
+                .ToListAsync();
+
+            return new PagedResult<Note>(items, total, query.Page, query.PageSize);
+        }
+
+        [HttpGet("tags")]
+        public async Task<IEnumerable<string>> GetTagsAsync()
+        {
+            var cursor = await _notesCollection.DistinctAsync<string>("Tags", FilterDefinition<Note>.Empty);
+            var tags = await cursor.ToListAsync();
+            return tags
+                .Where(t => !string.IsNullOrEmpty(t))
+                .Distinct()
+                .OrderBy(t => t, StringComparer.Ordinal)
+                .ToList();
+        }
+
+        private static ModelStateDictionary ToModelState(IReadOnlyList<string> errors)
+        {
+            var modelState = new ModelStateDictionary();
+            foreach (var error in errors)
+            {
+                modelState.AddModelError("query", error);
+            }
+            return modelState;
         }
 
         [HttpGet("{id:guid}")]
