@@ -24,10 +24,13 @@ jobs:
         dotnet-version: 10.0.x
     - run: npm i --ci
       working-directory: NoteApp/ClientApp
+    - run: npm test
+      working-directory: NoteApp/ClientApp
     - name: Restore dependencies
       run: dotnet restore
     - run: npm run build
       working-directory: NoteApp/ClientApp
     - name: Build
       run: dotnet build --no-restore
-
+    - name: Test
+      run: dotnet test
